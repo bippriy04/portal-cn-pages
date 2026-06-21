@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雨燕直播 · 轻快导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f6f7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 24px 20px 48px;
+        }
+
+        .page {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        /* —— 顶部导航 —— */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e8eaed;
+            margin-bottom: 48px;
+        }
+
+        .top-nav .brand {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #1a2634;
+            letter-spacing: 0.5px;
+        }
+
+        .top-nav .brand span {
+            color: #4a6cf7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3b4a5a;
+            transition: color 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .nav-links a:hover {
+            color: #4a6cf7;
+            border-bottom-color: #4a6cf7;
+        }
+
+        /* —— Hero / 核心介绍 —— */
+        .hero {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 52px 40px 48px;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+            margin-bottom: 44px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 650;
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+            color: #15202b;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #3d4b5c;
+            max-width: 760px;
+            margin-bottom: 28px;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #eef1f7;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #2a3b4e;
+            border: 1px solid #dce0e8;
+        }
+
+        /* —— 场景卡片三模块 —— */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px 26px 30px;
+            border: 1px solid #e4e7ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.25s, transform 0.15s;
+        }
+
+        .scene-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .scene-card .icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .scene-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e2a36;
+            margin-bottom: 10px;
+        }
+
+        .scene-card p {
+            color: #4a5b6c;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .scene-card .extra-note {
+            font-size: 0.85rem;
+            color: #6b7b8c;
+            border-top: 1px dashed #e2e6ed;
+            padding-top: 10px;
+            margin-top: 12px;
+        }
+
+        /* —— 常见说明（FAQ 摘要） —— */
+        .faq-section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 36px 36px 32px;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+            margin-bottom: 48px;
+        }
+
+        .faq-section h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1d2a37;
+            margin-bottom: 22px;
+            letter-spacing: -0.2px;
+        }
+
+        .faq-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #edeff2;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item .q {
+            font-weight: 600;
+            color: #1e2b39;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .faq-item .a {
+            color: #4e5f70;
+            font-size: 0.95rem;
+            padding-right: 12px;
+        }
+
+        .faq-item .a a {
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #bcc6d4;
+        }
+
+        .faq-item .a a:hover {
+            color: #2b4ae0;
+            border-bottom-color: #2b4ae0;
+        }
+
+        /* —— 底部轻提示 —— */
+        .site-footer {
+            text-align: center;
+            color: #7a8a9b;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e6ed;
+            padding-top: 28px;
+            margin-top: 12px;
+        }
+
+        .site-footer .inline-link {
+            color: #4a6cf7;
+            text-decoration: none;
+            border-bottom: 1px dotted #b8c5d4;
+        }
+
+        .site-footer .inline-link:hover {
+            color: #2b4ae0;
+        }
+
+        /* —— 响应式 —— */
+        @media (max-width: 800px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 18px 22px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 16px 20px;
+            }
+
+            .hero {
+                padding: 36px 24px;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .scenes-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .faq-section {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px 36px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .scene-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="brand"><span>雨燕</span>直播</div>
+        <ul class="nav-links">
+            <li><a href="#intro">首页</a></li>
+            <li><a href="#scenes">场景</a></li>
+            <li><a href="#faq">说明</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 核心介绍 -->
+    <section class="hero" id="intro">
+        <h1>雨燕直播 · 用得上的直播工具</h1>
+        <p>
+            无论你是内容创作者、活动组织者，还是只想简单收看一场线上分享，
+            雨燕直播都提供轻便、稳定的承载方式。不需要复杂配置，打开即可使用。
+            这也是一个帮你快速识别平台用途的导航页——所有功能都围绕「直播」这件事展开。
+        </p>
+        <span class="tagline">🎯 专注直播 · 轻量体验</span>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid" id="scenes">
+        <div class="scene-card">
+            <span class="icon">🎤</span>
+            <h3>个人直播 / 分享</h3>
+            <p>想开一场知识讲座、产品演示或小型脱口秀？雨燕直播提供简洁推流与观看界面，降低你与观众之间的技术门槛。</p>
+            <div class="extra-note">无需下载额外软件，浏览器即可发起或收看。</div>
+        </div>
+        <div class="scene-card">
+            <span class="icon">🏪</span>
+            <h3>品牌活动 / 线上发布会</h3>
+            <p>企业新品宣发、线上沙龙、客户答谢……用雨燕直播搭建专属直播间，配合实时互动，让远程参会也有现场感。</p>
+            <div class="extra-note">支持自定义直播间样式与基础权限管理。</div>
+        </div>
+        <div class="scene-card">
+            <span class="icon">📺</span>
+            <h3>日常内容消费</h3>
+            <p>作为观众，你可以在雨燕直播发现各类实时内容——从技能教学到生活记录。平台不设复杂算法，更看重直播本身的连接。</p>
+            <div class="extra-note">你只需一个链接就能进入直播间，无需注册亦可收看公开内容。</div>
+        </div>
+    </div>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <section class="faq-section" id="faq">
+        <h2>常见说明 · 快速了解</h2>
+
+        <div class="faq-item">
+            <div class="q">雨燕直播适合哪类用户？</div>
+            <div class="a">
+                任何有「实时视频传递」需求的人——无论是主播、企业还是普通观看者。平台设计偏向实用与直接，不堆砌多余功能。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="q">我需要注册才能使用吗？</div>
+            <div class="a">
+                发起直播或使用部分管理功能需要注册账号，但作为观众收看公开直播通常无需登录。详情可参考
+                <a href="https://portal-cn-yuyan.com">雨燕直播</a>
+                内的指引页面。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="q">是否有移动端支持？</div>
+            <div class="a">
+                目前雨燕直播的网页端已适配手机浏览器，可在移动设备上直接推流或观看。未来是否会推出独立 App，请留意官方动态。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="q">直播内容有什么限制？</div>
+            <div class="a">
+                平台遵守相关法律法规，不允许传播违法违规信息。内容审核规则在官方文档中有详细说明，使用前建议先了解。
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部轻提示 + 第二次自然链接 -->
+    <footer class="site-footer">
+        若想了解更多关于直播设置、功能细节，可直接访问
+        <a href="https://portal-cn-yuyan.com" class="inline-link">雨燕直播</a>
+        。本站仅作介绍导航，实际功能以官网为准。
+    </footer>
+</div>
+</body>
+</html>
